@@ -1,0 +1,45 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Task Manager</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>My Task Manager</h1>
+        <p class="subtitle">Manage your daily activities</p>
+
+        <form action="/add" method="POST">
+            <input type="text"
+                   name="task"
+                   placeholder="Enter your task..."
+                   required>
+
+            <button type="submit">Add Task</button>
+        </form>
+
+        <h2>My Tasks</h2>
+
+        <ul>
+            {% for task in tasks %}
+            <li>
+                <span>{{ task }}</span>
+                <a href="/delete/{{ loop.index0 }}">Delete</a>
+            </li>
+            {% else %}
+            <p class="empty">No tasks available. Add your first task!</p>
+            {% endfor %}
+        </ul>
+
+        <footer>Powered by Python Flask</footer>
+
+    </div>
+
+</body>
+</html>
